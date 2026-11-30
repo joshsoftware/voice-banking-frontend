@@ -12,6 +12,7 @@ import {
   isVoiceSkipAllowed,
   type DemoCustomer,
 } from '@/lib/customerData';
+import { appPath } from '@/lib/constants';
 import { registerSessionInvalidatedHandler } from '@/lib/httpClient';
 import { computeDeviceId } from '@/lib/device';
 import {
@@ -258,7 +259,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
         if (isAuthError) {
           logout();
-          window.location.href = '/welcome';
+          window.location.href = appPath('/welcome');
           return;
         }
 
@@ -279,7 +280,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const handleSessionInvalidated = useCallback(() => {
     logout();
     setSessionError('You have been logged out because a new login was detected on another device.');
-    window.location.href = '/welcome';
+    window.location.href = appPath('/welcome');
   }, [logout]);
 
   useEffect(() => {

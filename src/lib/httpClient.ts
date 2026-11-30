@@ -1,4 +1,4 @@
-import { AUTH_API_BASE } from './constants'
+import { appPath, AUTH_API_BASE } from './constants'
 import { getDeviceId } from './device'
 
 export class AppApiError extends Error {
@@ -123,7 +123,7 @@ class HttpClient {
         if (onSessionInvalidated) {
           onSessionInvalidated()
         } else {
-          window.location.href = '/welcome'
+          window.location.href = appPath('/welcome')
         }
         throw new AppApiError(
           'You have been logged out because a new login was detected on another device.',
@@ -165,7 +165,7 @@ class HttpClient {
                 if (onSessionInvalidated) {
                   onSessionInvalidated()
                 } else {
-                  window.location.href = '/welcome'
+                  window.location.href = appPath('/welcome')
                 }
                 throw new AppApiError(
                   retryErrorData.detail || 'Session expired or invalidated. Please log in again.',
@@ -181,7 +181,7 @@ class HttpClient {
               if (onSessionInvalidated) {
                 onSessionInvalidated()
               } else {
-                window.location.href = '/welcome'
+                window.location.href = appPath('/welcome')
               }
               throw new AppApiError(
                 'Session expired. Please log in again.',
@@ -197,7 +197,7 @@ class HttpClient {
             if (onSessionInvalidated) {
               onSessionInvalidated()
             } else {
-              window.location.href = '/welcome'
+              window.location.href = appPath('/welcome')
             }
             throw new AppApiError(
               'Session expired. Please log in again.',
@@ -213,7 +213,7 @@ class HttpClient {
           if (onSessionInvalidated) {
             onSessionInvalidated()
           } else {
-            window.location.href = '/welcome'
+            window.location.href = appPath('/welcome')
           }
           throw new AppApiError(
             'Authentication required. Please log in.',
@@ -229,7 +229,7 @@ class HttpClient {
         if (onSessionInvalidated) {
           onSessionInvalidated()
         } else {
-          window.location.href = '/welcome'
+          window.location.href = appPath('/welcome')
         }
       }
     }
