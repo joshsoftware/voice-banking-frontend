@@ -134,9 +134,14 @@ const AdminRoute = ({ children }: { children: React.ReactNode }) => {
   return <>{children}</>
 }
 
+const routerBasename =
+  window.location.pathname === '/in' || window.location.pathname.startsWith('/in/')
+    ? '/in'
+    : undefined
+
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={routerBasename}>
       <AuthProvider>
         <AdminProvider>
           <LanguageProvider>
