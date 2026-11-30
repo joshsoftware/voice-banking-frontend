@@ -10,6 +10,14 @@ export function isIndiaVoiceProfile(
   return pathname === '/in' || pathname.startsWith('/in/')
 }
 
+/** Full page loads bypass React Router, so keep the /in prefix on those URLs. */
+export function appPath(path: string): string {
+  const normalized = path.startsWith('/') ? path : `/${path}`
+  if (!isIndiaVoiceProfile()) return normalized
+  if (normalized === '/in' || normalized.startsWith('/in/')) return normalized
+  return `/in${normalized}`
+}
+
 /**
  * WebRTC session root. The /in site must call /in/start so the backend
  * stays on Sarvam. Auth and banking APIs stay on their own bases.
