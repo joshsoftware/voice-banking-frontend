@@ -3,6 +3,22 @@
  * In production: set VITE_API_BASE to the full backend URL. */
 export const API_BASE = import.meta.env.DEV ? '' : (import.meta.env.VITE_API_BASE ?? '')
 
+/** True when the UI was opened under /in (Indian languages, Sarvam). */
+export function isIndiaVoiceProfile(
+  pathname = typeof window === 'undefined' ? '' : window.location.pathname,
+): boolean {
+  return pathname === '/in' || pathname.startsWith('/in/')
+}
+
+/**
+ * WebRTC session root. The /in site must call /in/start so the backend
+ * stays on Sarvam. Auth and banking APIs stay on their own bases.
+ */
+export function voiceSessionApiBase(): string {
+  const root = (API_BASE || '').replace(/\/+$/, '')
+  return isIndiaVoiceProfile() ? `${root}/in` : root
+}
+
 /** Auth / login API (OTP, verify, refresh, logout).
  * Dev: relative URLs so Vite can proxy.
  * Deployed: VITE_AUTH_API_BASE, else VITE_API_BASE, else same-origin.

@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import { MobileContainer } from '@/components/ui/mobile-container'
 import { ArrowLeftIcon } from '@/components/ui/icons'
 import { Button } from '@/components/ui/button'
-import { LANGUAGES, type LanguageId } from '@/i18n/languages'
+import { languagesForProfile, type LanguageId } from '@/i18n/languages'
+import { isIndiaVoiceProfile } from '@/lib/constants'
 import { useLanguage, useTranslation } from '@/i18n/LanguageHooks'
 import { useAuth, canEnterListening } from '@/contexts/AuthContext'
 import { authApi } from '@/lib/authApi'
@@ -23,7 +24,13 @@ export default function LanguageSelect() {
     user,
   } = useAuth()
 
-  const [selected, setSelected] = useState<LanguageId>(language)
+  const languageOptions = useMemo(
+    () => languagesForProfile(isIndiaVoiceProfile()),
+    [],
+  )
+  const [selected, setSelected] = useState<LanguageId>(
+    languageOptions.some((option) => option.id === language) ? language : 'en',
+  )
   const [isSaving, setIsSaving] = useState(false)
   const [error, setError] = useState('')
   const selectedId = useMemo(() => selected, [selected])
@@ -93,7 +100,7 @@ export default function LanguageSelect() {
 
           {/* Language grid */}
           <div className="mt-7 grid grid-cols-2 gap-4">
-            {LANGUAGES.map((opt) => {
+            {languageOptions.map((opt) => {
               const isSelected = opt.id === selectedId
               return (
                 <button

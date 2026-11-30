@@ -24,3 +24,12 @@ export const DEFAULT_LANGUAGE: LanguageId = 'en'
 
 export const LANGUAGE_IDS: ReadonlySet<LanguageId> = new Set(LANGUAGES.map((l) => l.id))
 
+const LOCAL_LANGUAGE_IDS: ReadonlySet<LanguageId> = new Set(['en', 'es', 'pt'])
+const INDIA_LANGUAGE_IDS: ReadonlySet<LanguageId> = new Set(['en', 'hi', 'ta', 'kn', 'te', 'ml', 'bn', 'mr', 'gu'])
+
+/** Local site: English, Spanish, Portuguese. /in site: English and Indian languages. */
+export function languagesForProfile(india: boolean): LanguageOption[] {
+  const allowed = india ? INDIA_LANGUAGE_IDS : LOCAL_LANGUAGE_IDS
+  return LANGUAGES.filter((language) => allowed.has(language.id))
+}
+

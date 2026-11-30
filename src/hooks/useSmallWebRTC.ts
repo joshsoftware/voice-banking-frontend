@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { PipecatClient } from '@pipecat-ai/client-js'
 import { CustomSmallWebRTCTransport } from '@/lib/customTransport'
-import { API_BASE, DISABLE_BROWSER_NOISE_CANCELLATION } from '@/lib/constants'
+import { API_BASE, DISABLE_BROWSER_NOISE_CANCELLATION, voiceSessionApiBase } from '@/lib/constants'
 import { getActiveCustomer, isVoiceRegistered } from '@/lib/customerData'
 import { getDeviceId } from '@/lib/device'
 import { beginRawTurn, endRawTurn, isRawMicEnabled, setRawTurnTarget } from '@/lib/rawMic'
@@ -1131,8 +1131,9 @@ export function useSmallWebRTC() {
           ? (authPreferredLanguage as LanguageId)
           : language
 
-      // Call /start manually to capture sessionId directly from the response
-      const startRes = await fetch(`${API_BASE}/start`, {
+      // /in pages call /in/start so this session stays on Sarvam.
+      const voiceApiBase = voiceSessionApiBase()
+      const startRes = await fetch(`${voiceApiBase}/start`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...authHeaders },
         body: JSON.stringify({
@@ -1163,11 +1164,11 @@ export function useSmallWebRTC() {
       const startData = await startRes.json()
       const sid: string = startData.sessionId ?? startData.session_id ?? null
       if (sid) setSessionId(sid)
-      setRawTurnTarget(sid && isRawMicEnabled() ? `${API_BASE}/sessions/${sid}/raw-turn` : null)
+      setRawTurnTarget(sid && isRawMicEnabled() ? `${voiceApiBase}/sessions/${sid}/raw-turn` : null)
 
       const offerEndpoint = sid
-        ? `${API_BASE}/sessions/${sid}/api/offer`
-        : `${API_BASE}/start`
+        ? `${voiceApiBase}/sessions/${sid}/api/offer`
+        : `${voiceApiBase}/start`
 
       // Connect using the pre-built offer endpoint (skips library's own /start call)
       await client.connect({
