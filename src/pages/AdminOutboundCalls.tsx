@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAdmin } from '@/contexts/AdminContext'
-import { outboundApi } from '@/lib/outboundApi'
+import { describeTestCall, outboundApi } from '@/lib/outboundApi'
 import type { RegisteredNumber } from '@/lib/outboundApi'
 import { Button } from '@/components/ui/button'
 
@@ -52,11 +52,9 @@ export default function AdminOutboundCalls() {
     setMessage('')
     try {
       const result = await outboundApi.triggerTestCall(target)
-      setState('success')
-      setMessage(
-        `Dialling now: ${result.created} loan${result.created === 1 ? '' : 's'} queued, ` +
-          `${result.considered} call${result.considered === 1 ? '' : 's'} originated.`,
-      )
+      const outcome = describeTestCall(result)
+      setState(outcome.ok ? 'success' : 'error')
+      setMessage(outcome.message)
     } catch (err) {
       setState('error')
       setMessage(err instanceof Error ? err.message : 'Failed to trigger the call.')
