@@ -16,6 +16,8 @@ services:
         VITE_ENABLE_VOICE_FOLLOWUP: ${VITE_ENABLE_VOICE_FOLLOWUP:-false}
         VITE_DISABLE_BROWSER_NOISE_CANCELLATION: ${VITE_DISABLE_BROWSER_NOISE_CANCELLATION:-true}
         VITE_JAVA_API_BASE: ${VITE_JAVA_API_BASE}
+        # Phone service for /outbound/*. Empty = same host (the public proxy must route it).
+        VITE_OUTBOUND_API_BASE: ${VITE_OUTBOUND_API_BASE:-}
     ports:
       - "8085:80"
     restart: unless-stopped
@@ -35,6 +37,8 @@ services:
         VITE_ADMIN_PASSWORD: ${VITE_ADMIN_PASSWORD:-VoiceBank@2026}
         VITE_RAWMIC_FLUSH_MS: ${VITE_RAWMIC_FLUSH_MS:-1500}
         VITE_JAVA_API_BASE: ${VITE_JAVA_API_BASE}
+        # Phone service for /outbound/*. Empty = same host (the public proxy must route it).
+        VITE_OUTBOUND_API_BASE: ${VITE_OUTBOUND_API_BASE:-}
         VITE_ENROLLMENT_TOTAL_STEPS: ${VITE_ENROLLMENT_TOTAL_STEPS:-6}
         VITE_ENABLE_VOICE_FOLLOWUP: ${VITE_ENABLE_VOICE_FOLLOWUP:-false}
         VITE_DISABLE_BROWSER_NOISE_CANCELLATION: ${VITE_DISABLE_BROWSER_NOISE_CANCELLATION:-true}

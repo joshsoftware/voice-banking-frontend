@@ -35,6 +35,13 @@ export const AUTH_API_BASE = import.meta.env.DEV
   ? ''
   : (import.meta.env.VITE_AUTH_API_BASE ?? import.meta.env.VITE_API_BASE ?? '')
 
+/** Outbound EMI reminder calling (phone-banking service: /outbound/*).
+ * Separate service/port from the web backend (AUTH_API_BASE), so it has
+ * its own base: dev relative so Vite can proxy, deployed VITE_OUTBOUND_API_BASE. */
+export const OUTBOUND_API_BASE = import.meta.env.DEV
+  ? ''
+  : (import.meta.env.VITE_OUTBOUND_API_BASE ?? '')
+
 /** Java banking APIs (customer lookup, transactions, loans, transfers).
  * Relative `/api/v1` in both dev and deploy so the request stays on the same host:
  *   stage UI → https://voicebank-stage.joshsoftware.com/api/v1

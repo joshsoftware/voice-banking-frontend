@@ -10,6 +10,8 @@ services:
         VITE_AUTH_API_BASE: ${VITE_AUTH_API_BASE:-https://voicebanking.joshsoftware.com}
         VITE_VOICEPRINT_API_BASE: ${VITE_VOICEPRINT_API_BASE:-http://localhost:7860}
         VITE_JAVA_API_BASE: ${VITE_JAVA_API_BASE:-https://voicebanking.joshsoftware.com/api/v1}
+        # Phone service for /outbound/*. Empty = same host (the public proxy must route it).
+        VITE_OUTBOUND_API_BASE: ${VITE_OUTBOUND_API_BASE:-}
         VITE_ADMIN_USERNAME: ${VITE_ADMIN_USERNAME:-admin}
         VITE_ADMIN_PASSWORD: ${VITE_ADMIN_PASSWORD:-VoiceBank@2026}
     ports:
