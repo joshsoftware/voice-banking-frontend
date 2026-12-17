@@ -1,0 +1,6 @@
+---
+description: "Verify a backend's actual behaviour before building frontend features against it — dispatch an Explore subagent against the backend repo with a structured question list (auth scope, role enforcement, cascade/response envelopes, error shapes) and record verified findings in docs/backend-api-map.md. Use before any feature batch that touches unfamiliar endpoints, when the user says 'verify the backend', 'check the API', 'map the endpoints', 'is the backend enforcing X', or before scaffolding screen"
+alwaysApply: false
+---
+
+Follow the skill defined in @.claude/skills/bfsi-verify-backend/SKILL.md (read it and any files under .claude/skills/bfsi-verify-backend/references/ it points to).

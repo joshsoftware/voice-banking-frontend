@@ -1,0 +1,6 @@
+---
+description: "Reference for React performance optimisation in a BFSI app — measurement-first methodology, memoisation rules, list virtualisation, code-splitting, bundle analysis, re-render cascades, heavy-component lazy-loading, and BFSI-specific concerns (audit log tables, PII reveal not re-triggering parent renders, OTP focus preservation). Auto-loads when the user asks about performance, slow rendering, jank, large lists, bundle size, memoisation, React.memo / useMemo / useCallback, profiling, Lighthouse /"
+alwaysApply: false
+---
+
+Follow the skill defined in @.claude/skills/bfsi-perf-react/SKILL.md (read it and any files under .claude/skills/bfsi-perf-react/references/ it points to).

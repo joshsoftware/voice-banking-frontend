@@ -1,0 +1,6 @@
+---
+description: "Reference for BFSI testing patterns — security scenarios (auth bypass, injection, race conditions), accessibility tests, PII masking checks, and form validation edge cases. Auto-loads when the user asks about writing tests, test coverage, security tests, a11y tests, or BFSI-specific test patterns."
+alwaysApply: false
+---
+
+Follow the skill defined in @.claude/skills/bfsi-test-pattern/SKILL.md (read it and any files under .claude/skills/bfsi-test-pattern/references/ it points to).

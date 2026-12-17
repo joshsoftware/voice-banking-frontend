@@ -1,0 +1,6 @@
+---
+description: "Configure the TanStack QueryClient — defaults, retry policy, refetch behaviour, optional global error handlers, devtools. Use when setting up the QueryClient for the first time, adjusting retry / staleTime / refetch behaviour, adding a global error handler, or wiring devtools."
+alwaysApply: false
+---
+
+Follow the skill defined in @.claude/skills/query-client-setup/SKILL.md (read it and any files under .claude/skills/query-client-setup/references/ it points to).

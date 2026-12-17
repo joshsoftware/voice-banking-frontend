@@ -1,0 +1,6 @@
+---
+description: "Adds an i18n key consistently across every locale file (`en.json`, `hi.json`, and any others). Handles namespace placement, parameter validation, and detects accidental duplicates. Use when the user types /bfsi-i18n-key, asks to 'add a translation', 'add an i18n key', 'add a label in en + hi', or 'create a new locale string'. disable-model-invocation: true argument-hint: <key.path> <english-value> [--hi <hindi-value>] [--params 'a,b,c'] allowed-tools: Read Edit Glob Grep"
+alwaysApply: false
+---
+
+Follow the skill defined in @.claude/skills/bfsi-i18n-key/SKILL.md (read it and any files under .claude/skills/bfsi-i18n-key/references/ it points to).

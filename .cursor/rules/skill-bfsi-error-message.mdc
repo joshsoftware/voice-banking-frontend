@@ -1,0 +1,6 @@
+---
+description: "Reference for writing safe error messages — what users see, what gets logged, what gets sent to telemetry. Prevents stack traces, SQL, request IDs, or PII from leaking to UI or third-party services. Auto-loads when the user asks about error messages, error handling, exception messages, error boundaries, or Sentry/observability config."
+alwaysApply: false
+---
+
+Follow the skill defined in @.claude/skills/bfsi-error-message/SKILL.md (read it and any files under .claude/skills/bfsi-error-message/references/ it points to).
