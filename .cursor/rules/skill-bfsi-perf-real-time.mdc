@@ -1,0 +1,6 @@
+---
+description: "Reference for handling real-time data feeds (WebSocket / SSE / polling) in a BFSI app without render-storms. Covers batching with requestAnimationFrame, `useSyncExternalStore` for tickers, subscription deduplication, cleanup-on-unmount, and the BFSI-specific patterns (transaction ticker, live balance, OTP delivery, activity feeds). Auto-loads when the user asks about WebSocket / SSE / EventSource / live data / ticker / streaming / push / polling / `useSyncExternalStore`."
+alwaysApply: false
+---
+
+Follow the skill defined in @.claude/skills/bfsi-perf-real-time/SKILL.md (read it and any files under .claude/skills/bfsi-perf-real-time/references/ it points to).

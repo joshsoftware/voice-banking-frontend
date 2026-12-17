@@ -1,0 +1,6 @@
+---
+description: "Wraps a data field with PII masking (click-to-reveal) using PIIMaskedDisplay from @react-vault/ui. Use when the user types /bfsi-pii-field, asks to 'mask this PAN', 'hide the account number', 'add masking to Aadhaar', or 'make this field a PII field'. disable-model-invocation: true argument-hint: <field-type> <variable-or-prop> allowed-tools: Read Edit Grep"
+alwaysApply: false
+---
+
+Follow the skill defined in @.claude/skills/bfsi-pii-field/SKILL.md (read it and any files under .claude/skills/bfsi-pii-field/references/ it points to).

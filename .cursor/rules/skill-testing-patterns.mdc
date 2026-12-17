@@ -1,0 +1,6 @@
+---
+description: "Write Vitest + React Testing Library unit tests for a feature's schema, services, hooks, and components in the TanStack variant. Covers test-utils helpers (createWrapper, renderWithProviders), mocking axios + services, and waiting for TanStack mutation/query state. Use when adding tests for a new feature, a service, a custom hook, a form, or any component that reads from TanStack Query."
+alwaysApply: false
+---
+
+Follow the skill defined in @.claude/skills/testing-patterns/SKILL.md (read it and any files under .claude/skills/testing-patterns/references/ it points to).

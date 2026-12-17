@@ -1,0 +1,6 @@
+---
+description: "Project map and conventions for voice-banking-frontend (React 19 + Vite + TypeScript + Tailwind 4 + TanStack Query + Pipecat WebRTC client). Use when adding pages, components, hooks, API clients in src/lib, contexts, i18n strings, PWA behaviour, or anything touching the voice session, microphone, OTP/auth flow, or the admin screens."
+alwaysApply: false
+---
+
+Follow the skill defined in @.claude/skills/voice-banking-frontend/SKILL.md (read it and any files under .claude/skills/voice-banking-frontend/references/ it points to).

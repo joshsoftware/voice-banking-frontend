@@ -1,0 +1,6 @@
+---
+description: "Create a feature's service + hooks layer — typed async functions calling the HTTP helpers, then thin useQuery/useMutation wrappers in a hooks file. Pair with Zod schemas in utils.ts and interfaces in types.ts. Use when adding a new feature, adding a new endpoint to an existing feature, or wiring API request/response handling."
+alwaysApply: false
+---
+
+Follow the skill defined in @.claude/skills/tanstack-services/SKILL.md (read it and any files under .claude/skills/tanstack-services/references/ it points to).

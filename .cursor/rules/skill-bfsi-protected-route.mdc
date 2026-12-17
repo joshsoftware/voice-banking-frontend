@@ -1,0 +1,6 @@
+---
+description: "Wraps a route definition with `<ProtectedRoute permission='...'>` (and optionally `<CanAccess>` for inline gating). Infers permission from path or feature name; verifies the route is registered in `src/routes/`. Use when the user types /bfsi-protected-route, asks to 'protect this route', 'add a permission to /foo', 'guard the admin page', or 'make this route role-gated'. disable-model-invocation: true argument-hint: <route-path> [--permission <key>] [--feature <FeatureName>] allowed-tools: Read "
+alwaysApply: false
+---
+
+Follow the skill defined in @.claude/skills/bfsi-protected-route/SKILL.md (read it and any files under .claude/skills/bfsi-protected-route/references/ it points to).

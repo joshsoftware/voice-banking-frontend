@@ -1,0 +1,6 @@
+---
+description: "Wraps an existing list / table component with `@tanstack/react-virtual` so it only renders rows currently in the viewport. Preserves keys, accessibility, sticky headers, and the existing row component. Use when the user types /bfsi-perf-virtualize-list, asks to 'virtualise this list', 'this table is slow', 'render 5000 rows faster', or scaffolds a feature whose API can return more than a few hundred items. disable-model-invocation: true argument-hint: <ComponentFile> [--row-height <px>] [--overs"
+alwaysApply: false
+---
+
+Follow the skill defined in @.claude/skills/bfsi-perf-virtualize-list/SKILL.md (read it and any files under .claude/skills/bfsi-perf-virtualize-list/references/ it points to).

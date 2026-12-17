@@ -1,0 +1,6 @@
+---
+description: "Runs an OWASP Top 10 + RBI + PCI-DSS + IRDAI + SOC2 compliance checklist against the current branch's diff. Reports findings grouped by severity (critical, high, medium, low) with file:line references and remediation steps. Use when the user types /bfsi-compliance-check, asks to 'run compliance check', 'audit my changes for compliance', or 'check this PR for security issues'. disable-model-invocation: true allowed-tools: Read Grep Glob Bash(git diff:*) Bash(git log:*)"
+alwaysApply: false
+---
+
+Follow the skill defined in @.claude/skills/bfsi-compliance-check/SKILL.md (read it and any files under .claude/skills/bfsi-compliance-check/references/ it points to).

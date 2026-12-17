@@ -1,0 +1,6 @@
+---
+description: "Never reference a function, hook, component, or export you haven't confirmed exists — grep the source first. Auto-loads whenever you're about to import from @react-vault/core, @react-vault/ui, or any workspace/local package, plan code around a hook or helper, or write an import statement. Use when about to reference an API, 'does X exist', 'import from', or planning an implementation that depends on a symbol."
+alwaysApply: false
+---
+
+Follow the skill defined in @.claude/skills/bfsi-no-fabrication/SKILL.md (read it and any files under .claude/skills/bfsi-no-fabrication/references/ it points to).

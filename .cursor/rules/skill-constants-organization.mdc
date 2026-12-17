@@ -1,0 +1,6 @@
+---
+description: "Where each kind of constant lives in the project and how to add a new one. Covers API endpoints (Object.freeze + base URL prefix), HTTP status codes, route paths, queryKey conventions, validation regex, and app-wide constants. Use when adding a new endpoint URL, status code, route path, queryKey, validation regex, or any other shared constant."
+alwaysApply: false
+---
+
+Follow the skill defined in @.claude/skills/constants-organization/SKILL.md (read it and any files under .claude/skills/constants-organization/references/ it points to).

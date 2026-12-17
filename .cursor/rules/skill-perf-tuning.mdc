@@ -1,0 +1,6 @@
+---
+description: "TanStack Query performance tuning for the TanStack variant — `staleTime` vs `gcTime` (formerly `cacheTime`), `select` for derived data without re-rendering siblings, structural sharing, query-key normalisation, `useInfiniteQuery` virtualisation, optimistic updates, Suspense mode, persisters, and per-query refetch policies. Use when adding a perf-sensitive query, debugging unexpected refetches, tuning the QueryClient defaults, pairing with list virtualisation, or wiring optimistic mutations."
+alwaysApply: false
+---
+
+Follow the skill defined in @.claude/skills/perf-tuning/SKILL.md (read it and any files under .claude/skills/perf-tuning/references/ it points to).
