@@ -11,7 +11,7 @@ const EN = {
   sendOtp: 'Send OTP',
 
   verifyOtp: 'Verify OTP',
-  enterOtpInstruction: 'Enter the 4-digit code sent to your mobile',
+  enterOtpInstruction: 'Enter the 6-digit code sent to your mobile',
   enterOtpLabel: 'Enter OTP',
   resendOtpIn: 'Resend OTP in {seconds}s',
   resendOtp: 'Resend OTP',
@@ -62,7 +62,7 @@ const EN = {
   totalDebited: 'Total debited',
 
   welcomeInvalidPhone: 'Please enter a valid 10-digit mobile number',
-  otpEnterAllDigits: 'Please enter all 4 digits of your OTP',
+  otpEnterAllDigits: 'Please enter all 6 digits of your OTP',
   otpDigitAria: 'OTP digit {index}',
 
   profileTitle: 'Profile',
@@ -204,7 +204,7 @@ const dict: Record<LanguageId, Partial<Record<TranslationKey, string>>> = {
     sendOtp: 'OTP भेजें',
 
     verifyOtp: 'OTP सत्यापित करें',
-    enterOtpInstruction: 'अपने मोबाइल पर भेजा गया 4 अंकों का कोड दर्ज करें',
+    enterOtpInstruction: 'अपने मोबाइल पर भेजा गया 6 अंकों का कोड दर्ज करें',
     enterOtpLabel: 'OTP दर्ज करें',
     resendOtpIn: '{seconds} सेकंड में OTP फिर से भेजें',
     resendOtp: 'OTP पुनः भेजें',
@@ -255,7 +255,7 @@ const dict: Record<LanguageId, Partial<Record<TranslationKey, string>>> = {
     totalDebited: 'कुल डेबिट',
 
     welcomeInvalidPhone: 'कृपया सही 10 अंकों का मोबाइल नंबर दर्ज करें',
-    otpEnterAllDigits: 'कृपया OTP के सभी 4 अंक दर्ज करें',
+    otpEnterAllDigits: 'कृपया OTP के सभी 6 अंक दर्ज करें',
     otpDigitAria: 'OTP अंक {index}',
 
     profileTitle: 'प्रोफ़ाइल',
@@ -389,7 +389,7 @@ const dict: Record<LanguageId, Partial<Record<TranslationKey, string>>> = {
     sendOtp: 'OTP அனுப்பு',
 
     verifyOtp: 'OTP சரிபார்க்கவும்',
-    enterOtpInstruction: 'உங்கள் மொபைலுக்கு அனுப்பப்பட்ட 4 இலக்க குறியீட்டை உள்ளிடுங்கள்',
+    enterOtpInstruction: 'உங்கள் மொபைலுக்கு அனுப்பப்பட்ட 6 இலக்க குறியீட்டை உள்ளிடுங்கள்',
     enterOtpLabel: 'OTP உள்ளிடவும்',
     resendOtpIn: '{seconds} விநாடிகளில் OTP மீண்டும் அனுப்பவும்',
     resendOtp: 'OTP மீண்டும் அனுப்பவும்',
@@ -438,7 +438,7 @@ const dict: Record<LanguageId, Partial<Record<TranslationKey, string>>> = {
     totalCredited: 'மொத்த வரவு',
     totalDebited: 'மொத்த பற்று',
     welcomeInvalidPhone: 'சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடவும்',
-    otpEnterAllDigits: 'OTP இன் 4 இலக்கங்களையும் உள்ளிடவும்',
+    otpEnterAllDigits: 'OTP இன் 6 இலக்கங்களையும் உள்ளிடவும்',
     otpDigitAria: 'OTP இலக்கம் {index}',
     profileTitle: 'சுயவிவரம்',
     profileSelectedLanguage: 'தேர்ந்தெடுக்கப்பட்ட மொழி',
@@ -568,7 +568,7 @@ const dict: Record<LanguageId, Partial<Record<TranslationKey, string>>> = {
     sendOtp: 'OTP ಕಳುಹಿಸಿ',
 
     verifyOtp: 'OTP ಪರಿಶೀಲಿಸಿ',
-    enterOtpInstruction: 'ನಿಮ್ಮ ಮೊಬೈಲ್‌ಗೆ ಕಳುಹಿಸಿದ 4 ಅಂಕಿಗಳ ಕೋಡ್ ನಮೂದಿಸಿ',
+    enterOtpInstruction: 'ನಿಮ್ಮ ಮೊಬೈಲ್‌ಗೆ ಕಳುಹಿಸಿದ 6 ಅಂಕಿಗಳ ಕೋಡ್ ನಮೂದಿಸಿ',
     enterOtpLabel: 'OTP ನಮೂದಿಸಿ',
     resendOtpIn: '{seconds} ಸೆಕೆಂಡ್‌ಗಳಲ್ಲಿ OTP ಮತ್ತೆ ಕಳುಹಿಸಿ',
     resendOtp: 'OTP ಮತ್ತೆ ಕಳುಹಿಸಿ',
@@ -617,7 +617,7 @@ const dict: Record<LanguageId, Partial<Record<TranslationKey, string>>> = {
     totalCredited: 'ಒಟ್ಟು ಜಮಾ',
     totalDebited: 'ಒಟ್ಟು ಡೆಬಿಟ್',
     welcomeInvalidPhone: 'ದಯವಿಟ್ಟು ಸರಿಯಾದ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ',
-    otpEnterAllDigits: 'ದಯವಿಟ್ಟು OTP ಯ ಎಲ್ಲಾ 4 ಅಂಕಿಗಳನ್ನು ನಮೂದಿಸಿ',
+    otpEnterAllDigits: 'ದಯವಿಟ್ಟು OTP ಯ ಎಲ್ಲಾ 6 ಅಂಕಿಗಳನ್ನು ನಮೂದಿಸಿ',
     otpDigitAria: 'OTP ಅಂಕೆ {index}',
     profileTitle: 'ಪ್ರೊಫೈಲ್',
     profileSelectedLanguage: 'ಆಯ್ಕೆ ಮಾಡಿದ ಭಾಷೆ',
@@ -747,7 +747,7 @@ const dict: Record<LanguageId, Partial<Record<TranslationKey, string>>> = {
     sendOtp: 'OTP పంపండి',
 
     verifyOtp: 'OTP ధృవీకరించండి',
-    enterOtpInstruction: 'మీ మొబైల్‌కు పంపిన 4-అంకెల కోడ్‌ను నమోదు చేయండి',
+    enterOtpInstruction: 'మీ మొబైల్‌కు పంపిన 6-అంకెల కోడ్‌ను నమోదు చేయండి',
     enterOtpLabel: 'OTP నమోదు చేయండి',
     resendOtpIn: '{seconds} సెకండ్లలో OTP మళ్లీ పంపండి',
     resendOtp: 'OTP మళ్లీ పంపండి',
@@ -796,7 +796,7 @@ const dict: Record<LanguageId, Partial<Record<TranslationKey, string>>> = {
     totalCredited: 'మొత్తం క్రెడిట్',
     totalDebited: 'మొత్తం డెబిట్',
     welcomeInvalidPhone: 'దయచేసి సరైన 10 అంకెల మొబైల్ నంబర్ నమోదు చేయండి',
-    otpEnterAllDigits: 'దయచేసి OTP లోని అన్ని 4 అంకెలను నమోదు చేయండి',
+    otpEnterAllDigits: 'దయచేసి OTP లోని అన్ని 6 అంకెలను నమోదు చేయండి',
     otpDigitAria: 'OTP అంకె {index}',
     profileTitle: 'ప్రొఫైల్',
     profileSelectedLanguage: 'ఎంచుకున్న భాష',
@@ -926,7 +926,7 @@ const dict: Record<LanguageId, Partial<Record<TranslationKey, string>>> = {
     sendOtp: 'OTP അയക്കുക',
 
     verifyOtp: 'OTP സ്ഥിരീകരിക്കുക',
-    enterOtpInstruction: 'നിങ്ങളുടെ മൊബൈലിലേക്ക് അയച്ച 4 അക്ക കോഡ് നൽകുക',
+    enterOtpInstruction: 'നിങ്ങളുടെ മൊബൈലിലേക്ക് അയച്ച 6 അക്ക കോഡ് നൽകുക',
     enterOtpLabel: 'OTP നൽകുക',
     resendOtpIn: '{seconds} സെക്കൻഡിൽ OTP വീണ്ടും അയയ്ക്കുക',
     resendOtp: 'OTP വീണ്ടും അയയ്ക്കുക',
@@ -975,7 +975,7 @@ const dict: Record<LanguageId, Partial<Record<TranslationKey, string>>> = {
     totalCredited: 'ആകെ ക്രെഡിറ്റ്',
     totalDebited: 'ആകെ ഡെബിറ്റ്',
     welcomeInvalidPhone: 'ദയവായി ശരിയായ 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക',
-    otpEnterAllDigits: 'OTP യിലെ എല്ലാ 4 അക്കങ്ങളും നൽകുക',
+    otpEnterAllDigits: 'OTP യിലെ എല്ലാ 6 അക്കങ്ങളും നൽകുക',
     otpDigitAria: 'OTP അക്കം {index}',
     profileTitle: 'പ്രൊഫൈൽ',
     profileSelectedLanguage: 'തിരഞ്ഞെടുത്ത ഭാഷ',
@@ -1105,7 +1105,7 @@ const dict: Record<LanguageId, Partial<Record<TranslationKey, string>>> = {
     sendOtp: 'OTP পাঠান',
 
     verifyOtp: 'OTP যাচাই করুন',
-    enterOtpInstruction: 'আপনার মোবাইলে পাঠানো ৪-সংখ্যার কোড লিখুন',
+    enterOtpInstruction: 'আপনার মোবাইলে পাঠানো ৬-সংখ্যার কোড লিখুন',
     enterOtpLabel: 'OTP লিখুন',
     resendOtpIn: '{seconds} সেকেন্ডে OTP আবার পাঠান',
     resendOtp: 'OTP আবার পাঠান',
@@ -1154,7 +1154,7 @@ const dict: Record<LanguageId, Partial<Record<TranslationKey, string>>> = {
     totalCredited: 'মোট জমা',
     totalDebited: 'মোট ডেবিট',
     welcomeInvalidPhone: 'অনুগ্রহ করে সঠিক ১০ সংখ্যার মোবাইল নম্বর দিন',
-    otpEnterAllDigits: 'OTP-এর সব ৪টি সংখ্যা দিন',
+    otpEnterAllDigits: 'OTP-এর সব ৬টি সংখ্যা দিন',
     otpDigitAria: 'OTP সংখ্যা {index}',
     profileTitle: 'প্রোফাইল',
     profileSelectedLanguage: 'নির্বাচিত ভাষা',
@@ -1284,7 +1284,7 @@ const dict: Record<LanguageId, Partial<Record<TranslationKey, string>>> = {
     sendOtp: 'OTP पाठवा',
 
     verifyOtp: 'OTP सत्यापित करा',
-    enterOtpInstruction: 'तुमच्या मोबाइलवर पाठवलेला 4-अंकी कोड प्रविष्ट करा',
+    enterOtpInstruction: 'तुमच्या मोबाइलवर पाठवलेला 6-अंकी कोड प्रविष्ट करा',
     enterOtpLabel: 'OTP प्रविष्ट करा',
     resendOtpIn: '{seconds} सेकंदात OTP पुन्हा पाठवा',
     resendOtp: 'OTP पुन्हा पाठवा',
@@ -1333,7 +1333,7 @@ const dict: Record<LanguageId, Partial<Record<TranslationKey, string>>> = {
     totalCredited: 'एकूण जमा',
     totalDebited: 'एकूण डेबिट',
     welcomeInvalidPhone: 'कृपया वैध 10 अंकी मोबाइल क्रमांक टाका',
-    otpEnterAllDigits: 'कृपया OTP चे सर्व 4 अंक टाका',
+    otpEnterAllDigits: 'कृपया OTP चे सर्व 6 अंक टाका',
     otpDigitAria: 'OTP अंक {index}',
     profileTitle: 'प्रोफाइल',
     profileSelectedLanguage: 'निवडलेली भाषा',
@@ -1463,7 +1463,7 @@ const dict: Record<LanguageId, Partial<Record<TranslationKey, string>>> = {
     sendOtp: 'OTP મોકલો',
 
     verifyOtp: 'OTP ચકાસો',
-    enterOtpInstruction: 'તમારા મોબાઇલ પર મોકલેલ 4-અંકનો કોડ દાખલ કરો',
+    enterOtpInstruction: 'તમારા મોબાઇલ પર મોકલેલ 6-અંકનો કોડ દાખલ કરો',
     enterOtpLabel: 'OTP દાખલ કરો',
     resendOtpIn: '{seconds} સેકન્ડમાં OTP ફરી મોકલો',
     resendOtp: 'OTP ફરી મોકલો',
@@ -1512,7 +1512,7 @@ const dict: Record<LanguageId, Partial<Record<TranslationKey, string>>> = {
     totalCredited: 'કુલ જમા',
     totalDebited: 'કુલ ડેબિટ',
     welcomeInvalidPhone: 'કૃપા કરીને યોગ્ય 10 અંકનો મોબાઇલ નંબર દાખલ કરો',
-    otpEnterAllDigits: 'કૃપા કરીને OTP ના બધા 4 અંક દાખલ કરો',
+    otpEnterAllDigits: 'કૃપા કરીને OTP ના બધા 6 અંક દાખલ કરો',
     otpDigitAria: 'OTP અંક {index}',
     profileTitle: 'પ્રોફાઇલ',
     profileSelectedLanguage: 'પસંદ કરેલી ભાષા',
@@ -1642,7 +1642,7 @@ const dict: Record<LanguageId, Partial<Record<TranslationKey, string>>> = {
     sendOtp: 'Enviar OTP',
 
     verifyOtp: 'Verificar OTP',
-    enterOtpInstruction: 'Introduce el código de 4 dígitos enviado a tu móvil',
+    enterOtpInstruction: 'Introduce el código de 6 dígitos enviado a tu móvil',
     enterOtpLabel: 'Introduce el OTP',
     resendOtpIn: 'Reenviar OTP en {seconds} s',
     resendOtp: 'Reenviar OTP',
@@ -1693,7 +1693,7 @@ const dict: Record<LanguageId, Partial<Record<TranslationKey, string>>> = {
     totalDebited: 'Total cargado',
 
     welcomeInvalidPhone: 'Introduce un número de móvil válido de 10 dígitos',
-    otpEnterAllDigits: 'Introduce los 4 dígitos del OTP',
+    otpEnterAllDigits: 'Introduce los 6 dígitos del OTP',
     otpDigitAria: 'Dígito {index} del OTP',
 
     profileTitle: 'Perfil',
@@ -1828,7 +1828,7 @@ const dict: Record<LanguageId, Partial<Record<TranslationKey, string>>> = {
     sendOtp: 'Enviar OTP',
 
     verifyOtp: 'Verificar OTP',
-    enterOtpInstruction: 'Digite o código de 4 dígitos enviado para o seu celular',
+    enterOtpInstruction: 'Digite o código de 6 dígitos enviado para o seu celular',
     enterOtpLabel: 'Digite o OTP',
     resendOtpIn: 'Reenviar OTP em {seconds} s',
     resendOtp: 'Reenviar OTP',
@@ -1879,7 +1879,7 @@ const dict: Record<LanguageId, Partial<Record<TranslationKey, string>>> = {
     totalDebited: 'Total debitado',
 
     welcomeInvalidPhone: 'Digite um número de celular válido de 10 dígitos',
-    otpEnterAllDigits: 'Digite todos os 4 dígitos do OTP',
+    otpEnterAllDigits: 'Digite todos os 6 dígitos do OTP',
     otpDigitAria: 'Dígito {index} do OTP',
 
     profileTitle: 'Perfil',
