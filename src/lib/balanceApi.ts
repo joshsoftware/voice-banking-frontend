@@ -1,3 +1,4 @@
+import { authFetch } from './authFetch';
 import { API_BASE } from './constants';
 
 export interface BalanceResponse {
@@ -14,7 +15,7 @@ export const balanceApi = {
   async fetchBalance(customerId: string, accountId: string): Promise<number> {
     let response: Response;
     try {
-      response = await fetch(`${API_BASE}/api/balance`, {
+      response = await authFetch(`${API_BASE}/api/balance`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ customerId, accountId }),

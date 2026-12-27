@@ -1,3 +1,4 @@
+import { authFetch } from './authFetch'
 import { JAVA_API_BASE } from './constants'
 import type { DemoCustomer } from './demoCustomer'
 
@@ -141,7 +142,7 @@ export function pickPrimaryAccount(accounts: BankAccount[]): BankAccount | null 
 export async function fetchAccountsForCustomer(customerId: string): Promise<BankAccount[]> {
   let response: Response
   try {
-    response = await fetch(`${JAVA_API_BASE}/accounts/list`, {
+    response = await authFetch(`${JAVA_API_BASE}/accounts/list`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
