@@ -124,17 +124,6 @@ export const authApi = {
   },
 
   async setLanguage(mobile_number: string, language: string): Promise<SetLanguageResponse> {
-    const response = await fetch(`${AUTH_API_BASE}/auth/set-language`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ mobile_number, language }),
-    });
-
-    if (!response.ok) {
-      const error = await response.json().catch(() => ({ detail: 'Failed to save language' }));
-      throw new Error(error.detail || 'Failed to save language');
-    }
-
-    return response.json();
+    return httpClient.post<SetLanguageResponse>('/auth/set-language', { mobile_number, language })
   },
 };
