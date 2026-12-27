@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useTranslation } from '@/i18n/LanguageHooks'
 import { useAuth } from '@/contexts/AuthContext'
-import { isCustomerNotFoundError, registerCustomerByPhone, resolveCustomerByPhone } from '@/lib/customerData'
+import { customerExists, registerCustomerByPhone } from '@/lib/customerData'
 import { useEffect } from 'react'
 
 export default function Welcome() {
@@ -38,15 +38,14 @@ export default function Welcome() {
     setError('')
     setIsLoading(true)
     try {
-      await resolveCustomerByPhone(phone)
+      if (!(await customerExists(phone))) {
+        setShowRegistrationPrompt(true)
+        return
+      }
       await requestOtp(`91${phone}`)
       navigate('/verify-otp', { state: { phone: `91${phone}` } })
     } catch (err) {
-      if (isCustomerNotFoundError(err)) {
-        setShowRegistrationPrompt(true)
-      } else {
-        setError(err instanceof Error ? err.message : 'Failed to send OTP')
-      }
+      setError(err instanceof Error ? err.message : 'Failed to send OTP')
     } finally {
       setIsLoading(false)
     }

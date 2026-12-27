@@ -169,11 +169,29 @@ export async function fetchAccountsForCustomer(customerId: string): Promise<Bank
     .filter((item): item is BankAccount => item !== null)
 }
 
+/** Pre-login check. The server reveals customer details only after login. */
+export async function customerExists(phone: string): Promise<boolean> {
+  let response: Response
+  try {
+    response = await fetch(`${JAVA_API_BASE}/customers/info/phone-number`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', deviceId: 'false' },
+      body: JSON.stringify({ mobileNumber: normalizePhone(phone) }),
+    })
+  } catch {
+    throw new Error('Unable to reach the customer banking database. Please check your internet connection and try again.')
+  }
+  const payload = await response.json().catch(() => null)
+  if (isCustomerMissingResponse(payload, response.status)) return false
+  if (!response.ok) throw new Error(extractErrorMessage(payload, 'Unable to check this mobile number'))
+  return Boolean(asRecord(asRecord(payload)?.data))
+}
+
 export async function fetchCustomerByPhone(phone: string): Promise<DemoCustomer> {
   const mobileNumber = normalizePhone(phone)
   let response: Response
   try {
-    response = await fetch(`${JAVA_API_BASE}/customers/info/phone-number`, {
+    response = await authFetch(`${JAVA_API_BASE}/customers/info/phone-number`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
