@@ -1,3 +1,4 @@
+import { StepUpDialog } from '@/components/voice-registration/StepUpDialog'
 import { useEffect, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@/contexts/AuthContext'
@@ -37,6 +38,7 @@ export default function Home({ bottomSheet, isMuted, onToggleMute }: HomeProps) 
   const navigate = useNavigate()
   const { t } = useTranslation()
   const { isAuthenticated, refreshActiveCustomer, skipVoiceRegistration } = useAuth()
+  const [needsStepUp, setNeedsStepUp] = useState(false)
   const [showVoiceUnregisteredToast, setShowVoiceUnregisteredToast] = useState(false)
   const [showUnregisterConfirm, setShowUnregisterConfirm] = useState(false)
   const [isUnregisteringVoice, setIsUnregisteringVoice] = useState(false)
@@ -131,6 +133,11 @@ export default function Home({ bottomSheet, isMuted, onToggleMute }: HomeProps) 
       setShowUnregisterConfirm(false)
       setShowVoiceUnregisteredToast(true)
     } catch (e: any) {
+      if (e.message === 'STEP_UP_REQUIRED') {
+        setShowUnregisterConfirm(false)
+        setNeedsStepUp(true)
+        return
+      }
       const msg = e.message || 'Failed to unregister voice.'
       window.alert(msg)
     } finally {
@@ -202,6 +209,16 @@ export default function Home({ bottomSheet, isMuted, onToggleMute }: HomeProps) 
                 {t('voiceUnregisteredSuccess')}
               </div>
             </div>
+          )}
+
+          {needsStepUp && (
+            <StepUpDialog
+              onClose={() => setNeedsStepUp(false)}
+              onConfirmed={() => {
+                setNeedsStepUp(false)
+                void handleUnregisterVoice()
+              }}
+            />
           )}
 
           {showUnregisterConfirm && (

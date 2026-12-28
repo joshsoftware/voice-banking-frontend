@@ -1,3 +1,4 @@
+import { authFetch } from './authFetch';
 import { AUTH_API_BASE} from './constants';
 import { computeDeviceId, getDeviceId } from './device';
 import { httpClient } from './httpClient';
@@ -51,6 +52,19 @@ export interface SetLanguageResponse {
 }
 
 export const authApi = {
+  /** Confirms a freshly texted code so the Voice ID can be changed. */
+  async stepUp(otp: string): Promise<void> {
+    const response = await authFetch(`${AUTH_API_BASE}/auth/step-up`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ otp }),
+    });
+    if (!response.ok) {
+      const error = await response.json().catch(() => ({ detail: 'Verification failed' }));
+      throw new Error(error.detail || 'Verification failed');
+    }
+  },
+
   async sendOtp(mobile_number: string): Promise<{ status: string; message: string; otp?: string }> {
     const response = await fetch(`${AUTH_API_BASE}/auth/send-otp`, {
       method: 'POST',
