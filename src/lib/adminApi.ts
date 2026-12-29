@@ -28,8 +28,11 @@ export async function adminLogin(username: string, password: string): Promise<bo
 }
 
 /** `fetch` with the admin token. An expired token sends the admin back to the login page. */
-export async function adminFetch(url: string): Promise<Response> {
-  const response = await fetch(url, { headers: { Authorization: `Bearer ${getAdminToken() ?? ''}` } })
+export async function adminFetch(url: string, options: RequestInit = {}): Promise<Response> {
+  const response = await fetch(url, {
+    ...options,
+    headers: { ...options.headers, Authorization: `Bearer ${getAdminToken() ?? ''}` },
+  })
   if (response.status === 401) {
     clearAdminToken()
     window.location.assign(appPath('/admin/login'))
