@@ -10,6 +10,14 @@ export function isIndiaVoiceProfile(
   return pathname === '/in' || pathname.startsWith('/in/')
 }
 
+/** Full page loads bypass React Router, so keep the /in prefix on those URLs. */
+export function appPath(path: string): string {
+  const normalized = path.startsWith('/') ? path : `/${path}`
+  if (!isIndiaVoiceProfile()) return normalized
+  if (normalized === '/in' || normalized.startsWith('/in/')) return normalized
+  return `/in${normalized}`
+}
+
 /**
  * WebRTC session root. The /in site must call /in/start so the backend
  * stays on Sarvam. Auth and banking APIs stay on their own bases.
@@ -26,6 +34,13 @@ export function voiceSessionApiBase(): string {
 export const AUTH_API_BASE = import.meta.env.DEV
   ? ''
   : (import.meta.env.VITE_AUTH_API_BASE ?? import.meta.env.VITE_API_BASE ?? '')
+
+/** Outbound EMI reminder calling (phone-banking service: /outbound/*).
+ * Separate service/port from the web backend (AUTH_API_BASE), so it has
+ * its own base: dev relative so Vite can proxy, deployed VITE_OUTBOUND_API_BASE. */
+export const OUTBOUND_API_BASE = import.meta.env.DEV
+  ? ''
+  : (import.meta.env.VITE_OUTBOUND_API_BASE ?? '')
 
 /** Java banking APIs (customer lookup, transactions, loans, transfers).
  * Relative `/api/v1` in both dev and deploy so the request stays on the same host:

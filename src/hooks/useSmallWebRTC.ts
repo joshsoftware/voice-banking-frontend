@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { PipecatClient } from '@pipecat-ai/client-js'
 import { CustomSmallWebRTCTransport } from '@/lib/customTransport'
-import { API_BASE, DISABLE_BROWSER_NOISE_CANCELLATION, voiceSessionApiBase } from '@/lib/constants'
+import { API_BASE, appPath, DISABLE_BROWSER_NOISE_CANCELLATION, voiceSessionApiBase } from '@/lib/constants'
 import { getActiveCustomer, isVoiceRegistered } from '@/lib/customerData'
 import { getDeviceId } from '@/lib/device'
 import { beginRawTurn, endRawTurn, isRawMicEnabled, setRawTurnTarget } from '@/lib/rawMic'
@@ -233,7 +233,7 @@ function forceLogoutOnUnauthorized() {
   Object.keys(localStorage)
     .filter((key) => key.startsWith(CHAT_HISTORY_KEY_PREFIX))
     .forEach((key) => localStorage.removeItem(key))
-  window.location.href = '/welcome'
+  window.location.href = appPath('/welcome')
 }
 
 function normalizeAssistantMessage(text: string) {

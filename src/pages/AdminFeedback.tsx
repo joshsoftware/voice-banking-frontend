@@ -87,14 +87,24 @@ export default function AdminFeedback() {
             <h1 className="text-xl font-bold text-white sm:text-2xl">Feedback Dashboard</h1>
             <p className="text-xs text-white/70 sm:text-sm">Customer feedback management</p>
           </div>
-          <Button
-            data-testid="admin-logout-btn"
-            onClick={handleLogout}
-            className="bg-white/20 hover:bg-white/30 text-white border border-white/30 text-sm"
-            size="sm"
-          >
-            Logout
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button
+              data-testid="admin-outbound-nav-btn"
+              onClick={() => navigate('/admin/outbound-calls')}
+              className="bg-white/20 hover:bg-white/30 text-white border border-white/30 text-sm"
+              size="sm"
+            >
+              Outbound Calls
+            </Button>
+            <Button
+              data-testid="admin-logout-btn"
+              onClick={handleLogout}
+              className="bg-white/20 hover:bg-white/30 text-white border border-white/30 text-sm"
+              size="sm"
+            >
+              Logout
+            </Button>
+          </div>
         </div>
       </header>
 

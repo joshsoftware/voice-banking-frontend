@@ -10,6 +10,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const webrtcBackend = env.VITE_API_BASE ?? 'http://localhost:7860'
   const javaBackend = env.VITE_JAVA_BACKEND ?? env.VITE_API_BASE ?? 'http://localhost:9090'
+  const outboundBackend = env.VITE_OUTBOUND_API_BASE ?? 'http://localhost:7861'
 
   return {
     plugins: [react(), tailwindcss(), svgr()],
@@ -37,6 +38,7 @@ export default defineConfig(({ mode }) => {
         '/voiceprint': { target: webrtcBackend, changeOrigin: true, secure: false },
         '/enrollment': { target: webrtcBackend, changeOrigin: true, secure: false },
         '/api/v1': { target: javaBackend, changeOrigin: true, secure: false },
+        '/outbound': { target: outboundBackend, changeOrigin: true, secure: false },
       },
     },
     test: {

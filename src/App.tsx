@@ -12,6 +12,7 @@ import Profile from './pages/Profile'
 import TermsAndConditions from './pages/TermsAndConditions'
 import AdminLogin from './pages/AdminLogin'
 import AdminFeedback from './pages/AdminFeedback'
+import AdminOutboundCalls from './pages/AdminOutboundCalls'
 import { VoiceSessionProvider } from './contexts/VoiceSessionContext'
 import { PwaInstallPrompt } from './components/pwa/PwaInstallPrompt'
 
@@ -163,6 +164,7 @@ function App() {
                 {/* Admin Routes */}
                 <Route path="/admin/login" element={<AdminLogin />} />
                 <Route path="/admin/feedback" element={<AdminRoute><AdminFeedback /></AdminRoute>} />
+                <Route path="/admin/outbound-calls" element={<AdminRoute><AdminOutboundCalls /></AdminRoute>} />
                 
                 <Route path="*" element={<Navigate to="/welcome" replace />} />
               </Routes>

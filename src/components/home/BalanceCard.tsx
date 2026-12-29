@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { EyeIcon, EyeOffIcon } from '@/components/ui/icons'
 import { useTranslation } from '@/i18n/LanguageHooks'
-import { API_BASE } from '@/lib/constants'
+import { API_BASE, appPath } from '@/lib/constants'
 import { balanceApi } from '@/lib/balanceApi'
 import { fetchAccountsForCustomer, pickPrimaryAccount, type BankAccount } from '@/lib/mockBankApi'
 import ArrowIcon from '@/assets/arrow.svg?react'
@@ -81,7 +81,7 @@ function forceLogoutOnUnauthorized() {
   Object.keys(localStorage)
     .filter((key) => key.startsWith('voicebank.chatHistory'))
     .forEach((key) => localStorage.removeItem(key))
-  window.location.href = '/welcome'
+  window.location.href = appPath('/welcome')
 }
 
 export function BalanceCard({ account, customerId }: BalanceCardProps) {
