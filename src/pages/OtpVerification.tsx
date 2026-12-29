@@ -22,7 +22,7 @@ export default function OtpVerification() {
   const location = useLocation()
   const { t } = useTranslation()
   const { login, requestOtp } = useAuth()
-  const phone = (location.state as { phone?: string } | null)?.phone ?? ''
+  const { phone = '', newCustomerName } = (location.state ?? {}) as { phone?: string; newCustomerName?: string }
 
   useEffect(() => {
     if (timer > 0) {
@@ -86,7 +86,7 @@ export default function OtpVerification() {
     setIsLoading(true)
     setError('')
     try {
-      const response = await login(phone, otpString)
+      const response = await login(phone, otpString, newCustomerName)
 
       // New user or user who hasn't chosen a language yet → language selection
       if (response.is_new_user || !response.preferred_language) {

@@ -254,7 +254,7 @@ async function postSeed<T extends Record<string, unknown>>(
   body: T,
   fallbackError: string,
 ): Promise<ApiPayload> {
-  const response = await fetch(`${JAVA_API_BASE}${endpoint}`, {
+  const response = await authFetch(`${JAVA_API_BASE}${endpoint}`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
