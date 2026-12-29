@@ -14,6 +14,7 @@ import {
   ENROLLMENT_TOTAL_STEPS,
   micAudioConstraint,
   VOICEPRINT_API_BASE,
+  isIndiaVoiceProfile,
 } from '@/lib/constants'
 import {
   ensureSpeechVoicesLoaded,
@@ -55,6 +56,10 @@ const normalizeBase = (url: string) => url.replace(/\/+$/, '')
 // Voice registration must keep enrollment + WebRTC on the SAME backend host.
 // If VOICEPRINT_API_BASE is configured, use it as primary to avoid cross-host session mismatch.
 const getRegistrationBackendBase = () => normalizeBase(VOICEPRINT_API_BASE || API_BASE)
+const getVoiceRtcBase = () => {
+  const base = getRegistrationBackendBase()
+  return isIndiaVoiceProfile() ? `${base}/in` : base
+}
 
 function stopMediaStream(stream: MediaStream | null) {
   stream?.getTracks().forEach((t) => t.stop())
@@ -145,7 +150,7 @@ export default function VoiceRegistration() {
       }).catch((e) => console.debug('Failed to notify enrollment cancel:', e))
     }
     if (sid) {
-      fetch(`${backendBase}/sessions/${sid}`, {
+      fetch(`${getVoiceRtcBase()}/sessions/${sid}`, {
         method: 'DELETE',
         headers,
         keepalive: true,
@@ -212,7 +217,7 @@ export default function VoiceRegistration() {
     const pc = pcRef.current
     const sid = rtcSessionIdRef.current
     const enrollmentSid = enrollmentSessionIdRef.current
-    const backendBase = getRegistrationBackendBase()
+    const backendBase = getVoiceRtcBase()
     if (!pc || !sid) return
 
     if (hasNegotiatedRef.current) return
@@ -348,7 +353,8 @@ export default function VoiceRegistration() {
       enrollmentSessionIdRef.current = enrollmentId
 
       const rtcAccessToken = localStorage.getItem('voicebank.access_token')
-      const startRtc = await fetch(`${backendBase}/start`, {
+      const voiceRtcBase = getVoiceRtcBase()
+      const startRtc = await fetch(`${voiceRtcBase}/start`, {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',
@@ -370,7 +376,7 @@ export default function VoiceRegistration() {
         : FALLBACK_ICE_SERVERS
       setRtcSessionId(sid)
       rtcSessionIdRef.current = sid
-      setRawCaptureTarget(isRawMicEnabled() ? `${backendBase}/sessions/${sid}/raw-capture` : null)
+      setRawCaptureTarget(isRawMicEnabled() ? `${voiceRtcBase}/sessions/${sid}/raw-capture` : null)
 
       const pc = new RTCPeerConnection({ iceServers })
       pcRef.current = pc
