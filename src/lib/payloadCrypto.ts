@@ -11,21 +11,26 @@ export const PAYLOAD_ENCRYPTION_ENABLED = import.meta.env.VITE_PAYLOAD_ENCRYPTIO
 
 const ENCRYPTED_TYPE = 'application/x-vb-encrypted'
 
-// Keep in step with _REQUIRED in the backend's core/payload_middleware.py.
-const ENCRYPTED_PATHS = new RegExp(
+// Everything sent to our backend is encrypted, including calls added later. These are the only
+// exceptions. Keep in step with _PLAIN in the backend's core/payload_middleware.py.
+const PLAIN_PATHS = new RegExp(
   '(?:' +
     [
-      '/auth/(?:send-otp|verify-otp|refresh|logout|set-language|me|voice-registration/skip)',
-      '/api/(?:balance|transactions/recent|feedback)',
-      '/verify-otp',
-      '/api/v1/.+',
-      '/start',
-      '/sessions/[^/]+/(?:api/offer|raw-capture|raw-turn)',
-      '/enrollment/(?:start|status|[^/]+/(?:begin-step|submit-step))',
-      '/outbound/(?:registered-numbers|test-call)',
+      '/api/crypto/public-key',
+      '/api/feedback/[^/]+/image',
+      // cleanup sent while a page is closing, too late to encrypt
+      '/sessions/[^/]+/cancel',
+      '/enrollment/[^/]+/cancel',
     ].join('|') +
     ')$',
 )
+
+function mayBePlain(url: URL, method: string): boolean {
+  if (PLAIN_PATHS.test(url.pathname)) return true
+  if (method === 'DELETE') return /\/(?:sessions|enrollment)\/[^/]+$/.test(url.pathname)
+  // The app's own files, served by the web server rather than the API.
+  return method === 'GET' && (url.pathname === '/' || /^\/assets\/|\.[A-Za-z0-9]+$/.test(url.pathname))
+}
 
 interface Options {
   /** Origins that are our own backend. Nothing is encrypted for any other origin. */
@@ -155,7 +160,9 @@ export function createEncryptedFetch(plainFetch: typeof fetch, options: Options)
   return async (input, init) => {
     const href = input instanceof Request ? input.url : String(input)
     const url = new URL(href, window.location.href)
-    if (!options.origins.includes(url.origin) || !ENCRYPTED_PATHS.test(url.pathname)) {
+    const method = (init?.method ?? (input instanceof Request ? input.method : 'GET')).toUpperCase()
+    const isWeb = url.protocol === 'http:' || url.protocol === 'https:'
+    if (!isWeb || !options.origins.includes(url.origin) || mayBePlain(url, method)) {
       return plainFetch(input, init)
     }
     if (!globalThis.crypto?.subtle) {
