@@ -31,6 +31,7 @@ export default defineConfig(({ mode }) => {
         '/in/api/offer': { target: webrtcBackend, changeOrigin: true, secure: false },
         '/auth': { target: webrtcBackend, changeOrigin: true, secure: false },
         '/verify-otp': { target: webrtcBackend, changeOrigin: true, secure: false },
+        '/api/crypto': { target: webrtcBackend, changeOrigin: true, secure: false },
         '/api/balance': { target: webrtcBackend, changeOrigin: true, secure: false },
         '/api/feedback': { target: webrtcBackend, changeOrigin: true, secure: false },
         '/api/transactions': { target: webrtcBackend, changeOrigin: true, secure: false },
