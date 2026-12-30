@@ -3,6 +3,7 @@ import { authApi, type AuthResponse, type MeResponse } from '@/lib/authApi';
 import {
   setActiveCustomer,
   resolveCustomerByPhone,
+  registerCustomerByPhone,
   clearActiveCustomer,
   getActiveCustomer,
   markVoiceRegistered,
@@ -37,7 +38,7 @@ interface AuthContextType {
   lastOtp: string | null;
   sessionError: string | null;
   requestOtp: (phone: string) => Promise<void>;
-  login: (phone: string, otp: string) => Promise<AuthResponse>;
+  login: (phone: string, otp: string, newCustomerName?: string) => Promise<AuthResponse>;
   logout: () => void;
   setPreferredLanguage: (lang: string) => void;
   handleSessionInvalidated: () => void;
@@ -368,9 +369,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  const login = async (phone: string, otp: string) => {
+  const login = async (phone: string, otp: string, newCustomerName?: string) => {
     try {
       const response: AuthResponse = await authApi.verifyOtp(phone, otp);
+
+      if (newCustomerName) {
+        // Created before the app counts as signed in, so no page loads without a customer.
+        localStorage.setItem(ACCESS_TOKEN_KEY, response.access_token);
+        try {
+          await registerCustomerByPhone(newCustomerName, phone.replace(/\D/g, '').slice(-10));
+        } catch (error) {
+          localStorage.removeItem(ACCESS_TOKEN_KEY);
+          throw error;
+        }
+      }
 
       setAccessToken(response.access_token);
       setRefreshToken(response.refresh_token);

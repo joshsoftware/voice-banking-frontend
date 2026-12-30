@@ -7,17 +7,22 @@ import { ArrowLeftIcon } from '@/components/ui/icons'
 import { useTranslation } from '@/i18n/LanguageHooks'
 import { useAuth } from '@/contexts/AuthContext'
 
+// The length of the SMS code the OTP service sends.
+const OTP_LENGTH = 6
+const RESEND_SECONDS = 30
+const emptyOtp = () => Array<string>(OTP_LENGTH).fill('')
+
 export default function OtpVerification() {
-  const [otp, setOtp] = useState(['', '', '', ''])
+  const [otp, setOtp] = useState(emptyOtp)
   const [error, setError] = useState('')
-  const [timer, setTimer] = useState(27)
+  const [timer, setTimer] = useState(RESEND_SECONDS)
   const [isLoading, setIsLoading] = useState(false)
   const inputRefs = useRef<(HTMLInputElement | null)[]>([])
   const navigate = useNavigate()
   const location = useLocation()
   const { t } = useTranslation()
-  const { login } = useAuth()
-  const phone = (location.state as { phone?: string } | null)?.phone ?? ''
+  const { login, requestOtp } = useAuth()
+  const { phone = '', newCustomerName } = (location.state ?? {}) as { phone?: string; newCustomerName?: string }
 
   useEffect(() => {
     if (timer > 0) {
@@ -36,7 +41,7 @@ export default function OtpVerification() {
     if (error) setError('')
 
     // Auto-focus next input
-    if (cleaned && index < 3) {
+    if (cleaned && index < OTP_LENGTH - 1) {
       inputRefs.current[index + 1]?.focus()
     }
   }
@@ -49,19 +54,31 @@ export default function OtpVerification() {
 
   const handlePaste = (e: React.ClipboardEvent) => {
     e.preventDefault()
-    const pastedData = e.clipboardData.getData('text').replace(/[^0-9]/g, '').slice(0, 4)
+    const pastedData = e.clipboardData.getData('text').replace(/[^0-9]/g, '').slice(0, OTP_LENGTH)
     const newOtp = [...otp]
     for (let i = 0; i < pastedData.length; i++) {
       newOtp[i] = pastedData[i]
     }
     setOtp(newOtp)
-    inputRefs.current[Math.min(pastedData.length, 3)]?.focus()
+    inputRefs.current[Math.min(pastedData.length, OTP_LENGTH - 1)]?.focus()
+  }
+
+  const handleResend = async () => {
+    setError('')
+    try {
+      await requestOtp(phone)
+      setOtp(emptyOtp())
+      setTimer(RESEND_SECONDS)
+      inputRefs.current[0]?.focus()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to send OTP')
+    }
   }
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     const otpString = otp.join('')
-    if (otpString.length < 4) {
+    if (otpString.length < OTP_LENGTH) {
       setError(t('otpEnterAllDigits'))
       return
     }
@@ -69,7 +86,7 @@ export default function OtpVerification() {
     setIsLoading(true)
     setError('')
     try {
-      const response = await login(phone, otpString)
+      const response = await login(phone, otpString, newCustomerName)
 
       // New user or user who hasn't chosen a language yet → language selection
       if (response.is_new_user || !response.preferred_language) {
@@ -128,7 +145,7 @@ export default function OtpVerification() {
         >
           <div className="w-full space-y-4">
             <p className="text-center text-sm font-medium leading-5">{t('enterOtpLabel')}</p>
-            <div className="flex justify-center gap-3 md:gap-4" onPaste={handlePaste}>
+            <div className="flex justify-center gap-2" onPaste={handlePaste}>
               {otp.map((value, index) => (
                 <input
                   key={index}
@@ -142,21 +159,21 @@ export default function OtpVerification() {
                   value={value}
                   onChange={(e) => handleChange(index, e.target.value)}
                   onKeyDown={(e) => handleKeyDown(index, e)}
-                  className="h-14 w-14 rounded-[14px] border border-white/30 bg-white/20 text-center text-2xl font-semibold tracking-[0.2em] text-white outline-none transition-colors focus:border-white/50 md:h-16 md:w-16"
+                  className="h-14 w-11 min-w-0 rounded-[14px] border border-white/30 bg-white/20 text-center text-2xl font-semibold text-white outline-none transition-colors focus:border-white/50 md:h-16 md:w-12"
                   aria-label={t('otpDigitAria', { index: index + 1 })}
                 />
               ))}
             </div>
             {error && <p className="text-center text-sm text-red-300">{error}</p>}
-            {/* TODO: Temporarily disabled Resend OTP logic
             <div className="mt-2 text-center text-sm leading-5 text-white/90">
-              {timer > 0 && (
-                <span>
-                  {t('resendOtpIn', { seconds: timer })}
-                </span>
+              {timer > 0 ? (
+                <span>{t('resendOtpIn', { seconds: timer })}</span>
+              ) : (
+                <button type="button" onClick={handleResend} className="font-semibold underline">
+                  {t('resendOtp')}
+                </button>
               )}
             </div>
-            */}
           </div>
 
           {/* Bottom Section */}

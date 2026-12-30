@@ -12,19 +12,21 @@ export default function AdminLogin() {
   const { login } = useAdmin()
   const navigate = useNavigate()
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     setError('')
     setIsLoading(true)
 
     try {
-      const success = login(username, password)
+      const success = await login(username, password)
       if (success) {
         navigate('/admin/feedback')
       } else {
         setError('Invalid username or password')
         setPassword('')
       }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Admin login is unavailable')
     } finally {
       setIsLoading(false)
     }

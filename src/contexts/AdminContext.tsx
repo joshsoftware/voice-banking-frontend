@@ -1,43 +1,29 @@
-import { createContext, useContext, useState, useEffect } from 'react'
+import { createContext, useContext, useState } from 'react'
 import type { ReactNode } from 'react'
+import { adminLogin, clearAdminToken, getAdminToken } from '@/lib/adminApi'
 
 interface AdminContextType {
   isAdminAuthenticated: boolean
   isLoading: boolean
-  login: (username: string, password: string) => boolean
+  login: (username: string, password: string) => Promise<boolean>
   logout: () => void
 }
 
 const AdminContext = createContext<AdminContextType | undefined>(undefined)
 
 export const AdminProvider = ({ children }: { children: ReactNode }) => {
-  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState<boolean>(false)
-  const [isLoading, setIsLoading] = useState<boolean>(true)
+  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState<boolean>(() => getAdminToken() !== null)
+  const isLoading = false
 
-  useEffect(() => {
-    // Check if admin is already logged in (from sessionStorage)
-    const adminAuth = sessionStorage.getItem('admin_authenticated')
-    if (adminAuth === 'true') {
-      setIsAdminAuthenticated(true)
-    }
-    setIsLoading(false)
-  }, [])
-
-  const login = (username: string, password: string): boolean => {
-    const adminUsername = import.meta.env.VITE_ADMIN_USERNAME
-    const adminPassword = import.meta.env.VITE_ADMIN_PASSWORD
-
-    if (username === adminUsername && password === adminPassword) {
-      setIsAdminAuthenticated(true)
-      sessionStorage.setItem('admin_authenticated', 'true')
-      return true
-    }
-    return false
+  const login = async (username: string, password: string): Promise<boolean> => {
+    const success = await adminLogin(username, password)
+    setIsAdminAuthenticated(success)
+    return success
   }
 
   const logout = () => {
     setIsAdminAuthenticated(false)
-    sessionStorage.removeItem('admin_authenticated')
+    clearAdminToken()
   }
 
   return (

@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { authFetch } from '@/lib/authFetch'
 import { API_BASE } from '@/lib/constants'
 import { useTranslation } from '@/i18n/LanguageHooks'
 
@@ -62,7 +63,7 @@ export function FeedbackModal({ username, email, sessionId, deviceId, onClose }:
       fd.append('description', form.description)
       fd.append('image', image)
 
-      const res = await fetch(`${base}/api/feedback`, { method: 'POST', body: fd })
+      const res = await authFetch(`${base}/api/feedback`, { method: 'POST', body: fd })
 
       if (!res.ok) {
         const body = await res.json().catch(() => ({}))
@@ -219,7 +220,7 @@ export function FeedbackModal({ username, email, sessionId, deviceId, onClose }:
                   ref={fileInputRef}
                   data-testid="feedback-screenshot-input"
                   type="file"
-                  accept="image/*"
+                  accept="image/png,image/jpeg,image/webp"
                   className="hidden"
                   onChange={handleFileChange}
                 />

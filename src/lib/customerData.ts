@@ -5,6 +5,8 @@ import type { DemoCustomer } from './demoCustomer'
 import * as demo from './demoCustomer'
 import { createCustomerWithDefaultProducts, CustomerNotFoundError, fetchCustomerByPhone } from './mockBankApi'
 
+export { customerExists } from './mockBankApi'
+
 export type { DemoCustomer } from './demoCustomer'
 
 export function findCustomerByPhone(phone: string): DemoCustomer | null {
@@ -17,9 +19,9 @@ export async function resolveCustomerByPhone(phone: string): Promise<DemoCustome
   return customer
 }
 
-export async function registerCustomerByPhone(name: string, phone: string): Promise<DemoCustomer> {
+export async function registerCustomerByPhone(name: string, phone: string): Promise<void> {
+  // The profile is loaded after OTP login.
   await createCustomerWithDefaultProducts(name, phone)
-  return resolveCustomerByPhone(phone)
 }
 
 export function isCustomerNotFoundError(error: unknown): boolean {

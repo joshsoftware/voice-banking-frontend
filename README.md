@@ -228,8 +228,8 @@ Environment variables are read through Vite, so runtime browser values must be a
 | `VITE_VOICEPRINT_API_BASE` | Voiceprint and enrollment backend. |
 | `VITE_JAVA_API_BASE` | Java banking API base used by frontend constants. |
 | `VITE_JAVA_BACKEND` | Vite dev proxy target for `/api/v1`. |
-| `VITE_ADMIN_USERNAME` | Admin login username. |
-| `VITE_ADMIN_PASSWORD` | Admin login password. |
+
+Admin credentials are not frontend settings. Set `ADMIN_USERNAME` and `ADMIN_PASSWORD` on the backend.
 
 Do not commit secrets or production credentials in `.env`.
 

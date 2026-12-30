@@ -1,3 +1,4 @@
+import { StepUpDialog } from '@/components/voice-registration/StepUpDialog'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { MobileContainer } from '@/components/ui/mobile-container'
@@ -83,6 +84,7 @@ export default function VoiceRegistration() {
   const [rtcSessionId, setRtcSessionId] = useState<string | null>(null)
   const [micStream, setMicStream] = useState<MediaStream | null>(null)
   const [micError, setMicError] = useState<string | null>(null)
+  const [needsStepUp, setNeedsStepUp] = useState(false)
   const [submitLoading, setSubmitLoading] = useState(false)
   const [enrollError, setEnrollError] = useState<string | null>(null)
   const [isRtcReady, setIsRtcReady] = useState(false)
@@ -322,6 +324,10 @@ export default function VoiceRegistration() {
         }
         const err = await res.json().catch(() => ({}))
         const detail = (err as { detail?: string }).detail
+        if (res.status === 403 && detail === 'STEP_UP_REQUIRED') {
+          setNeedsStepUp(true)
+          throw new Error(t('enterOtpInstruction'))
+        }
         if (res.status === 400 && detail?.toLowerCase().includes('already registered')) {
           // User is already enrolled but was routed here due to stale state.
           // Mark as registered and redirect to the listening page.
@@ -424,7 +430,7 @@ export default function VoiceRegistration() {
     } finally {
       connectingRtcRef.current = false
     }
-  }, [disconnectRtc, negotiate, isFollowup])
+  }, [disconnectRtc, negotiate, isFollowup, t])
 
   useEffect(() => {
     if (phase !== 'imageChallenge') return
@@ -1165,6 +1171,16 @@ export default function VoiceRegistration() {
           </div>
         ) : null}
       </div>
+      {needsStepUp && (
+        <StepUpDialog
+          onClose={() => setNeedsStepUp(false)}
+          onConfirmed={() => {
+            // Tapping the mic again now starts the enrollment.
+            setNeedsStepUp(false)
+            setMicError(null)
+          }}
+        />
+      )}
     </MobileContainer>
   )
 }
