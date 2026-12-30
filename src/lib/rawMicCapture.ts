@@ -6,6 +6,8 @@
  * for WebRTC. The server stores that next to the post-Opus and post-RNNoise turns.
  */
 
+import { authHeader } from './authFetch'
+
 const RAW_CONSTRAINTS: MediaTrackConstraints = {
   echoCancellation: false,
   noiseSuppression: false,
@@ -124,6 +126,7 @@ export function attachBrowserRawCapture(opts: {
       headers: {
         'Content-Type': 'application/octet-stream',
         'X-Mic-Settings': settingsJson,
+        ...authHeader(),
       },
       body,
     }).catch((err) => console.warn('[rawmic] upload failed', err))

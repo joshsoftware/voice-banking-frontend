@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { CustomerNotFoundError, fetchAccountsForCustomer, fetchCustomerByPhone, mapMockBankCustomer } from '../mockBankApi'
+import { CustomerNotFoundError, customerExists, fetchAccountsForCustomer, fetchCustomerByPhone, mapMockBankCustomer } from '../mockBankApi'
 
 describe('mockBankApi', () => {
   beforeEach(() => {
@@ -153,5 +153,20 @@ describe('mockBankApi', () => {
         body: JSON.stringify({ customerId: 'CIF202602260005' }),
       }),
     )
+  })
+
+  it('treats the detail-free pre-login reply as an existing customer', async () => {
+    vi.mocked(fetch).mockResolvedValue(new Response('{"statusCode":200,"data":{"exists":true}}'))
+    await expect(customerExists('919322616376')).resolves.toBe(true)
+  })
+
+  it('reports an unregistered number', async () => {
+    vi.mocked(fetch).mockResolvedValue(new Response('{"statusCode":404,"message":"Customer not found"}'))
+    await expect(customerExists('9000000001')).resolves.toBe(false)
+  })
+
+  it('offers no registration when the server has sign-up switched off', async () => {
+    vi.mocked(fetch).mockResolvedValue(new Response('{"statusCode":404,"signupAllowed":false}'))
+    await expect(customerExists('9000000001')).rejects.toThrow('not registered')
   })
 })

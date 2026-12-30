@@ -1,3 +1,4 @@
+import { adminFetch } from './adminApi'
 import { OUTBOUND_API_BASE } from './constants'
 
 export type RegisteredNumber = {
@@ -36,7 +37,7 @@ export function describeTestCall(result: TestCallResult): CallOutcome {
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const url = `${OUTBOUND_API_BASE}${path}`
-  const response = await fetch(url, {
+  const response = await adminFetch(url, {
     ...options,
     headers: {
       'Content-Type': 'application/json',

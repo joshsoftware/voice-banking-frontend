@@ -1,3 +1,4 @@
+import { authFetch } from './authFetch'
 import { JAVA_API_BASE } from './constants'
 import type { DemoCustomer } from './demoCustomer'
 
@@ -141,7 +142,7 @@ export function pickPrimaryAccount(accounts: BankAccount[]): BankAccount | null 
 export async function fetchAccountsForCustomer(customerId: string): Promise<BankAccount[]> {
   let response: Response
   try {
-    response = await fetch(`${JAVA_API_BASE}/accounts/list`, {
+    response = await authFetch(`${JAVA_API_BASE}/accounts/list`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -168,11 +169,31 @@ export async function fetchAccountsForCustomer(customerId: string): Promise<Bank
     .filter((item): item is BankAccount => item !== null)
 }
 
+/** Pre-login check. The server reveals customer details only after login. */
+export async function customerExists(phone: string): Promise<boolean> {
+  let response: Response
+  try {
+    response = await fetch(`${JAVA_API_BASE}/customers/info/phone-number`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', deviceId: 'false' },
+      body: JSON.stringify({ mobileNumber: normalizePhone(phone) }),
+    })
+  } catch {
+    throw new Error('Unable to reach the customer banking database. Please check your internet connection and try again.')
+  }
+  const payload = await response.json().catch(() => null)
+  // An unknown number where the server has demo sign-up switched off: no registration to offer.
+  if (asRecord(payload)?.signupAllowed === false) throw new Error('This mobile number is not registered with the bank.')
+  if (isCustomerMissingResponse(payload, response.status)) return false
+  if (!response.ok) throw new Error(extractErrorMessage(payload, 'Unable to check this mobile number'))
+  return Boolean(asRecord(asRecord(payload)?.data))
+}
+
 export async function fetchCustomerByPhone(phone: string): Promise<DemoCustomer> {
   const mobileNumber = normalizePhone(phone)
   let response: Response
   try {
-    response = await fetch(`${JAVA_API_BASE}/customers/info/phone-number`, {
+    response = await authFetch(`${JAVA_API_BASE}/customers/info/phone-number`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -235,7 +256,7 @@ async function postSeed<T extends Record<string, unknown>>(
   body: T,
   fallbackError: string,
 ): Promise<ApiPayload> {
-  const response = await fetch(`${JAVA_API_BASE}${endpoint}`, {
+  const response = await authFetch(`${JAVA_API_BASE}${endpoint}`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

@@ -1,4 +1,5 @@
-import type { Feedback } from '@/lib/feedbackApi'
+import { useEffect, useState } from 'react'
+import { feedbackApi, type Feedback } from '@/lib/feedbackApi'
 
 interface FeedbackDetailModalProps {
   feedback: Feedback
@@ -6,6 +7,27 @@ interface FeedbackDetailModalProps {
 }
 
 export function FeedbackDetailModal({ feedback, onClose }: FeedbackDetailModalProps) {
+  const [imageSrc, setImageSrc] = useState<string>()
+
+  useEffect(() => {
+    if (!feedback.image_url) return
+    let url: string | undefined
+    let closed = false
+    feedbackApi
+      .getImageUrl(feedback.image_url)
+      .then((objectUrl) => {
+        url = objectUrl
+        if (closed) URL.revokeObjectURL(objectUrl)
+        else setImageSrc(objectUrl)
+      })
+      .catch((err) => console.error('Error fetching screenshot:', err))
+    return () => {
+      closed = true
+      if (url) URL.revokeObjectURL(url)
+      setImageSrc(undefined)
+    }
+  }, [feedback.image_url])
+
   const formatDate = (dateString: string) => {
     const date = new Date(dateString)
     return date.toLocaleString('en-US', {
@@ -82,7 +104,7 @@ export function FeedbackDetailModal({ feedback, onClose }: FeedbackDetailModalPr
               <h4 className="text-sm font-semibold text-white/80 uppercase tracking-wider mb-3">Screenshot</h4>
               <div className="rounded-lg overflow-hidden border-2 border-white/20 shadow-lg">
                 <img
-                  src={feedback.image_url}
+                  src={imageSrc}
                   alt="Feedback screenshot"
                   className="w-full h-auto"
                 />
