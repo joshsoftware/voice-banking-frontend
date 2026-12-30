@@ -182,6 +182,8 @@ export async function customerExists(phone: string): Promise<boolean> {
     throw new Error('Unable to reach the customer banking database. Please check your internet connection and try again.')
   }
   const payload = await response.json().catch(() => null)
+  // An unknown number where the server has demo sign-up switched off: no registration to offer.
+  if (asRecord(payload)?.signupAllowed === false) throw new Error('This mobile number is not registered with the bank.')
   if (isCustomerMissingResponse(payload, response.status)) return false
   if (!response.ok) throw new Error(extractErrorMessage(payload, 'Unable to check this mobile number'))
   return Boolean(asRecord(asRecord(payload)?.data))

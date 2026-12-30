@@ -164,4 +164,9 @@ describe('mockBankApi', () => {
     vi.mocked(fetch).mockResolvedValue(new Response('{"statusCode":404,"message":"Customer not found"}'))
     await expect(customerExists('9000000001')).resolves.toBe(false)
   })
+
+  it('offers no registration when the server has sign-up switched off', async () => {
+    vi.mocked(fetch).mockResolvedValue(new Response('{"statusCode":404,"signupAllowed":false}'))
+    await expect(customerExists('9000000001')).rejects.toThrow('not registered')
+  })
 })
