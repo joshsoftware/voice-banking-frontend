@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { EyeIcon, EyeOffIcon } from '@/components/ui/icons'
 import { useTranslation } from '@/i18n/LanguageHooks'
 import { API_BASE, appPath } from '@/lib/constants'
+import { authFetch } from '@/lib/authFetch'
 import { balanceApi } from '@/lib/balanceApi'
 import { fetchAccountsForCustomer, pickPrimaryAccount, type BankAccount } from '@/lib/mockBankApi'
 import ArrowIcon from '@/assets/arrow.svg?react'
@@ -182,13 +183,9 @@ export function BalanceCard({ account, customerId }: BalanceCardProps) {
     }
 
     try {
-      const accessToken = localStorage.getItem('voicebank.access_token')
-      const response = await fetch(`${API_BASE}/api/transactions/recent`, {
+      const response = await authFetch(`${API_BASE}/api/transactions/recent`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       })
 

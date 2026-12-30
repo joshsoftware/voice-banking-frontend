@@ -4,6 +4,7 @@ import { CustomSmallWebRTCTransport } from '@/lib/customTransport'
 import { API_BASE, appPath, DISABLE_BROWSER_NOISE_CANCELLATION, voiceSessionApiBase } from '@/lib/constants'
 import { getActiveCustomer, isVoiceRegistered } from '@/lib/customerData'
 import { getDeviceId } from '@/lib/device'
+import { authFetch } from '@/lib/authFetch'
 import { beginRawTurn, endRawTurn, isRawMicEnabled, setRawTurnTarget } from '@/lib/rawMic'
 import { useTranslation } from '@/i18n/LanguageHooks'
 import { LANGUAGE_IDS, type LanguageId } from '@/i18n/languages'
@@ -1523,7 +1524,7 @@ export function useSmallWebRTC() {
     if (!sessionId) return { status: 'error', message: 'No active session' }
 
     try {
-      const response = await fetch(`${API_BASE}/verify-otp`, {
+      const response = await authFetch(`${API_BASE}/verify-otp`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useTranslation } from '@/i18n/LanguageHooks'
 import { useAuth } from '@/contexts/AuthContext'
-import { isCustomerNotFoundError, registerCustomerByPhone, resolveCustomerByPhone } from '@/lib/customerData'
+import { customerExists } from '@/lib/customerData'
 import { useEffect } from 'react'
 
 export default function Welcome() {
@@ -38,15 +38,14 @@ export default function Welcome() {
     setError('')
     setIsLoading(true)
     try {
-      await resolveCustomerByPhone(phone)
+      if (!(await customerExists(phone))) {
+        setShowRegistrationPrompt(true)
+        return
+      }
       await requestOtp(`91${phone}`)
       navigate('/verify-otp', { state: { phone: `91${phone}` } })
     } catch (err) {
-      if (isCustomerNotFoundError(err)) {
-        setShowRegistrationPrompt(true)
-      } else {
-        setError(err instanceof Error ? err.message : 'Failed to send OTP')
-      }
+      setError(err instanceof Error ? err.message : 'Failed to send OTP')
     } finally {
       setIsLoading(false)
     }
@@ -81,12 +80,12 @@ export default function Welcome() {
     setRegistrationError('')
     setIsRegistering(true)
     try {
-      await registerCustomerByPhone(cleanName, phone)
+      // The customer is created after the code proves the number is theirs.
       await requestOtp(`91${phone}`)
       closeRegistrationFlow()
-      navigate('/verify-otp', { state: { phone: `91${phone}` } })
+      navigate('/verify-otp', { state: { phone: `91${phone}`, newCustomerName: cleanName } })
     } catch (err) {
-      setRegistrationError(err instanceof Error ? err.message : 'Failed to create customer')
+      setRegistrationError(err instanceof Error ? err.message : 'Failed to send OTP')
     } finally {
       setIsRegistering(false)
     }
@@ -205,7 +204,7 @@ export default function Welcome() {
                     Cancel
                   </Button>
                   <Button type="submit" variant="primary" className="h-11 flex-1" disabled={isRegistering}>
-                    {isRegistering ? 'Creating...' : 'Create & Send OTP'}
+                    {isRegistering ? 'Sending...' : 'Send OTP'}
                   </Button>
                 </div>
               </form>

@@ -1,4 +1,5 @@
-import { httpClient } from './httpClient'
+import { adminFetch } from './adminApi'
+import { AUTH_API_BASE } from './constants'
 
 export type Feedback = {
   id: string
@@ -26,9 +27,15 @@ export const feedbackApi = {
    * Fetch feedback with pagination
    */
   async getFeedback(skip: number = 0, limit: number = 10): Promise<Feedback[]> {
-    const response = await httpClient.get<Feedback[]>(
-      `/api/feedback?skip=${skip}&limit=${limit}`
-    )
-    return response
+    const response = await adminFetch(`${AUTH_API_BASE}/api/feedback?skip=${skip}&limit=${limit}`)
+    if (!response.ok) throw new Error(`Failed to fetch feedback (${response.status})`)
+    return response.json()
+  },
+
+  /** The screenshot needs the admin token, so it cannot be a plain <img src>. Returns a blob URL. */
+  async getImageUrl(imageUrl: string): Promise<string> {
+    const response = await adminFetch(imageUrl)
+    if (!response.ok) throw new Error(`Failed to fetch screenshot (${response.status})`)
+    return URL.createObjectURL(await response.blob())
   },
 }
