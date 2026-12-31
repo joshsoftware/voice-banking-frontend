@@ -2,6 +2,10 @@
 
 interface ImportMetaEnv {
   readonly VITE_API_BASE?: string
+  /** `true` encrypts request and response bodies; the backend must have PAYLOAD_ENCRYPTION on. */
+  readonly VITE_PAYLOAD_ENCRYPTION?: string
+  /** Optional `keyId:base64(SPKI)` to pin the server's public key. */
+  readonly VITE_PAYLOAD_PUBLIC_KEY?: string
   readonly VITE_VOICEPRINT_API_BASE?: string
   readonly VITE_AUTH_API_BASE?: string
   readonly VITE_JAVA_API_BASE?: string

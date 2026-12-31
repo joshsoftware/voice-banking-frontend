@@ -1,5 +1,5 @@
 const STATIC_CACHE = 'voicebank-static-v2'
-const RUNTIME_CACHE = 'voicebank-runtime-v2'
+const RUNTIME_CACHE = 'voicebank-runtime-v3'
 const OFFLINE_URL = '/offline.html'
 
 const PRECACHE_URLS = ['/', '/index.html', OFFLINE_URL, '/manifest.webmanifest', '/favicon.svg']
@@ -14,6 +14,7 @@ const NETWORK_ONLY_PATTERNS = [
   /\/enrollment($|\/)/,
   /\/auth($|\/)/,
   /\/otp($|\/)/,
+  /\/outbound($|\/)/,
 ]
 
 self.addEventListener('install', (event) => {

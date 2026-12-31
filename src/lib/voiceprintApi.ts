@@ -1,4 +1,5 @@
 import { httpClient } from './httpClient'
+import { PAYLOAD_ENCRYPTION_ENABLED } from './payloadCrypto'
 
 /** Enrollment sessions on file and whether another (follow-up) session can / should be recorded. */
 export interface EnrollmentStatus {
@@ -14,6 +15,10 @@ export interface EnrollmentStatus {
 }
 
 export function getEnrollmentStatus(voiceCustomerId: string): Promise<EnrollmentStatus> {
+  // Encryption covers bodies, not URLs, so the id travels in the body when it is on.
+  if (PAYLOAD_ENCRYPTION_ENABLED) {
+    return httpClient.post<EnrollmentStatus>('/enrollment/status', { customer_id: voiceCustomerId })
+  }
   return httpClient.get<EnrollmentStatus>(`/enrollment/status/${encodeURIComponent(voiceCustomerId)}`)
 }
 
